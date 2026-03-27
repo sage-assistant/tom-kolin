@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLASSIFIED — OPERATION: KOLIN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f4eed7;
+      --dark: #0a0a0a;
+      --red: #cc1111;
+      --gold: #c9a84c;
+      --olive: #4a4a2a;
+      --stamp-red: rgba(180, 20, 20, 0.85);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'Courier Prime', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ─── ENTRY SCREEN ─── */
+    #entry-screen {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .entry-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.6rem, 1.5vw, 0.9rem);
+      letter-spacing: 0.5em;
+      color: #555;
+      text-align: center;
+    }
+
+    .entry-seal {
+      width: 120px;
+      height: 120px;
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Special Elite', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      animation: rotateSeal 20s linear infinite;
+      position: relative;
+    }
+
+    .entry-seal::after {
+      content: '· DEPARTMENT OF CANADIAN EDUCATION · PRINCIPAL DIVISION · ';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: rotateSealText 20s linear infinite reverse;
+    }
+
+    @keyframes rotateSeal { to { transform: rotate(360deg); } }
+    @keyframes rotateSealText { to { transform: rotate(360deg); } }
+
+    .entry-warning {
+      font-family: 'Special Elite', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--cream);
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .entry-warning span {
+      color: var(--red);
+      font-size: 1.2em;
+    }
+
+    .entry-sub {
+      font-size: 0.8rem;
+      color: #666;
+      text-align: center;
+      max-width: 400px;
+      line-height: 1.8;
+    }
+
+    .clearance-btn {
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 1rem 3rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .clearance-btn:hover { background: #aa0000; }
+    .clearance-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.05) 4px, rgba(255,255,255,0.05) 8px);
+    }
+
+    #entry-screen.fade-out {
+      animation: fadeOutEntry 1s forwards;
+    }
+    @keyframes fadeOutEntry {
+      to { opacity: 0; pointer-events: none; }
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    #main-content {
+      display: none;
+    }
+    #main-content.visible {
+      display: block;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #050505;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('hero.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      filter: sepia(0.4);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 70%, #050505 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .classified-banner {
+      background: var(--red);
+      color: white;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.7rem, 2vw, 1.1rem);
+      letter-spacing: 0.4em;
+      padding: 0.4rem 2rem;
+      margin-bottom: 2rem;
+      display: inline-block;
+      transform: rotate(-1deg);
+    }
+
+    .hero-title {
+      font-family: 'Special Elite', serif;
+      font-size: clamp(2rem, 8vw, 6rem);
+      line-height: 1;
+      margin-bottom: 1rem;
+      color: var(--cream);
+      text-shadow: 0 0 40px rgba(201,168,76,0.4);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      letter-spacing: 0.3em;
+      color: #888;
+      margin-bottom: 3rem;
+      text-transform: uppercase;
+    }
+
+    .file-number {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.75rem;
+      color: #444;
+      letter-spacing: 0.2em;
+    }
+
+    .scroll-indicator {
+      margin-top: 4rem;
+      animation: bounce 2s infinite;
+      color: #444;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      color: var(--red);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Special Elite', serif;
+      font-size: clamp(1.5rem, 4vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #bbb;
+    }
+
+    .section-body strong {
+      color: var(--gold);
+    }
+
+    /* ─── FILE CARD ─── */
+    .file-card {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-left: 4px solid var(--gold);
+      padding: 2rem;
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .file-card::before {
+      content: 'EXHIBIT ' attr(data-exhibit);
+      position: absolute;
+      top: -0.8rem;
+      left: 1rem;
+      background: #111;
+      padding: 0 0.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      font-family: 'Oswald', sans-serif;
+    }
+
+    .redacted {
+      background: #111;
+      color: #111;
+      padding: 0 0.3em;
+      cursor: pointer;
+      border-bottom: 1px solid #333;
+      transition: all 0.3s;
+      user-select: none;
+    }
+
+    .redacted:hover, .redacted.revealed-text {
+      background: var(--red);
+      color: white;
+    }
+
+    /* ─── PORTRAIT SECTION ─── */
+    .portrait-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .portrait-section { grid-template-columns: 1fr; }
+    }
+
+    .portrait-img {
+      width: 100%;
+      filter: sepia(0.3) contrast(1.1);
+      border: 3px solid #2a2a2a;
+      box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    }
+
+    /* ─── STATS GRID ─── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .stat-box {
+      background: #111;
+      border: 1px solid #222;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+    }
+
+    .stat-box.animated::after {
+      transform: scaleX(1);
+    }
+
+    .stat-num {
+      font-family: 'Special Elite', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: #555;
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    /* ─── HALLPASS GENERATOR ─── */
+    .hallpass-wrapper {
+      background: #0a0a0a;
+      border: 2px dashed #333;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .hallpass-input {
+      background: #111;
+      border: 1px solid #333;
+      color: var(--cream);
+      padding: 0.8rem 1.5rem;
+      font-family: 'Courier Prime', monospace;
+      font-size: 1rem;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .hallpass-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .hallpass-btn {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 0.7rem 2rem;
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .hallpass-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .hallpass-output {
+      margin-top: 2rem;
+      display: none;
+      background: var(--cream);
+      color: #000;
+      padding: 2rem;
+      font-family: 'Special Elite', serif;
+      border: 3px double #999;
+      max-width: 400px;
+      margin: 2rem auto 0;
+      position: relative;
+      text-align: left;
+    }
+
+    .hallpass-output.show { display: block; }
+
+    .hallpass-output .hp-title {
+      font-size: 1.4rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+      border-bottom: 2px solid #000;
+      padding-bottom: 0.5rem;
+    }
+
+    .hallpass-output .hp-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .hallpass-output .hp-stamp {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      font-family: 'Oswald', sans-serif;
+      color: var(--stamp-red);
+      border: 3px solid var(--stamp-red);
+      padding: 0.3rem 0.6rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      transform: rotate(-12deg);
+      opacity: 0.8;
+    }
+
+    .hallpass-output .hp-sig {
+      margin-top: 1.5rem;
+      border-top: 1px solid #000;
+      padding-top: 0.5rem;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline {
+      position: relative;
+      margin: 3rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #222;
+    }
+
+    .timeline-item {
+      padding-left: 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--gold);
+      background: #0a0a0a;
+      transform: rotate(45deg);
+    }
+
+    .timeline-year {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #aaa;
+    }
+
+    /* ─── WANTED POSTER ─── */
+    .wanted-wrapper {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #050505;
+    }
+
+    .wanted-img {
+      max-width: 400px;
+      width: 100%;
+      filter: sepia(0.2);
+      margin: 0 auto;
+      display: block;
+      box-shadow: 0 0 80px rgba(0,0,0,0.9);
+    }
+
+    /* ─── THREAT LEVEL ─── */
+    .threat-meter {
+      background: #0d0d0d;
+      border: 1px solid #1a1a1a;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .threat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+
+    .threat-bar-track {
+      background: #1a1a1a;
+      height: 20px;
+      width: 100%;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    .threat-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, #1a6b1a, #c9a84c, #cc1111);
+      width: 0%;
+      transition: width 1.5s ease;
+    }
+
+    .threat-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .threat-name {
+      font-size: 0.8rem;
+      color: #777;
+      margin-bottom: 0.3rem;
+    }
+
+    .threat-score {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    /* ─── QUIZ ─── */
+    .quiz-wrapper {
+      background: #0d0d0d;
+      border: 1px solid #2a2a2a;
+      padding: 2rem;
+    }
+
+    .quiz-q {
+      font-family: 'Special Elite', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .quiz-option {
+      background: #111;
+      border: 1px solid #2a2a2a;
+      color: #999;
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .quiz-option:hover { border-color: var(--gold); color: var(--cream); }
+    .quiz-option.correct { border-color: #3a3; color: #3a3; background: #0a1a0a; }
+    .quiz-option.wrong { border-color: var(--red); color: var(--red); background: #1a0a0a; }
+
+    .quiz-result {
+      margin-top: 1.5rem;
+      font-family: 'Special Elite', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      display: none;
+    }
+
+    .quiz-result.show { display: block; }
+
+    /* ─── DIVIDERS ─── */
+    .divider {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      margin: 0;
+    }
+
+    .centered-stamp {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .big-stamp {
+      display: inline-block;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      letter-spacing: 0.2em;
+      color: var(--stamp-red);
+      border: 6px solid var(--stamp-red);
+      padding: 0.5rem 2rem;
+      transform: rotate(-5deg);
+      opacity: 0.85;
+      text-transform: uppercase;
+    }
+
+    /* ─── CARPE DIEM SECTION ─── */
+    .carpe-section {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: radial-gradient(ellipse at center, #1a0f00 0%, #000 70%);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .carpe-section.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carpe-latin {
+      font-family: 'Special Elite', serif;
+      font-size: clamp(3rem, 10vw, 8rem);
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 0 60px rgba(201, 168, 76, 0.5);
+    }
+
+    .carpe-translation {
+      font-size: 0.8rem;
+      letter-spacing: 0.5em;
+      color: #555;
+      margin-top: 1rem;
+      text-transform: uppercase;
+    }
+
+    /* ─── TESTIMONY ─── */
+    .testimony-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .testimony-card {
+      background: #0d0d0d;
+      border: 1px solid #1a1a1a;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .testimony-card::before {
+      content: '"';
+      position: absolute;
+      top: -0.5rem;
+      left: 1rem;
+      font-size: 4rem;
+      color: #222;
+      font-family: 'Special Elite', serif;
+      line-height: 1;
+    }
+
+    .testimony-text {
+      font-style: italic;
+      color: #888;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      padding-top: 1rem;
+    }
+
+    .testimony-name {
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: #444;
+    }
+
+    .testimony-name span {
+      color: var(--red);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #000;
+      padding: 4rem 2rem;
+      text-align: center;
+      border-top: 1px solid #111;
+    }
+
+    .footer-seal {
+      font-family: 'Special Elite', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+
+    .footer-fine {
+      font-size: 0.65rem;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 2;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      z-index: 9998;
+    }
+
+    /* ─── EASTER EGG POPUP ─── */
+    #easter-egg {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #0a0a0a;
+      border: 3px solid var(--gold);
+      padding: 2rem;
+      z-index: 99999;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    #easter-egg.show { display: block; animation: popIn 0.3s ease; }
+
+    @keyframes popIn {
+      from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+      to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .egg-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: none;
+      border: none;
+      color: #555;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    /* ─── CARP COUNTER ─── */
+    #carp-counter {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      background: #0a0a0a;
+      border: 1px solid #1a1a1a;
+      padding: 0.5rem 1rem;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.7rem;
+      color: #333;
+      z-index: 1000;
+      cursor: default;
+      transition: color 0.3s;
+    }
+
+    #carp-counter.active { color: var(--gold); border-color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ENTRY SCREEN -->
+  <div id="entry-screen">
+    <div class="entry-logo">GOVERNMENT OF CANADA &nbsp;|&nbsp; DEPARTMENT OF SECONDARY EDUCATION &nbsp;|&nbsp; PRINCIPAL INTELLIGENCE DIVISION</div>
+    <div class="entry-seal">★</div>
+    <div class="entry-warning">
+      <span>WARNING.</span><br/>
+      The following file contains information of the highest sensitivity regarding a subject of extraordinary historical, cultural, and disciplinary significance to the Toronto educational system.
+    </div>
+    <div class="entry-sub">
+      Unauthorized access is a federal offence. By proceeding, you confirm you have received a Hall Pass from a certified authority. Do not leave your seat without permission.
+    </div>
+    <button class="clearance-btn" onclick="enterSite()">I HAVE CLEARANCE — PROCEED</button>
+    <div class="file-number">FILE REF: DCE-KOLIN-0001 &nbsp;|&nbsp; CLASSIFICATION: OMEGA &nbsp;|&nbsp; EYES ONLY</div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" style="opacity:1;transform:none;padding:0;">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="classified-banner">TOP SECRET // CLASSIFIED // OMEGA CLEARANCE</div>
+        <h1 class="hero-title">
+          THE KOLIN
+          <span>DOSSIER</span>
+        </h1>
+        <p class="hero-subtitle">An Unauthorized but Thoroughly Documented Account of the Most Feared Principal in Toronto History</p>
+        <div class="file-number">FILE NO. DCE-KOLIN-0001 &nbsp;·&nbsp; ESTABLISHED: CLASSIFIED &nbsp;·&nbsp; THREAT LEVEL: HALL MONITOR ALPHA</div>
+        <div class="scroll-indicator">▼ &nbsp; SCROLL TO DECLASSIFY &nbsp; ▼</div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 1: WHO IS THIS MAN -->
+    <section id="s1">
+      <div class="section-label">// EXHIBIT A — SUBJECT IDENTIFICATION</div>
+      <h2 class="section-title">Who IS Tom Kolin?</h2>
+      <div class="portrait-section">
+        <img class="portrait-img" src="portrait.jpg" alt="Official Portrait — Kolin, T." />
+        <div>
+          <p class="section-body">
+            Intelligence analysts have been asking this question since <strong>at least 2003</strong>. The subject — known to civilians as "Mr. Kolin," to students as "Him," and to TDSB officials as "Asset K-1" — served as Principal of <strong>Earl Haig Secondary School</strong> in Toronto, Ontario, the most prestigious, the most artistic, and frankly the most alarming secondary institution in the province.<br/><br/>
+            During his tenure, Kolin is believed to have:<br/><br/>
+            — Approved or denied over <strong>47,000 hall passes</strong><br/>
+            — Made eye contact with a student so intense it was classified a <span class="redacted" onclick="this.classList.toggle('revealed-text')">psychological incident by CSIS</span><br/>
+            — Single-handedly maintained the <strong>Carpe Diem</strong> energy of an entire school of 2,000 hormonal teenagers<br/>
+            — Presided over the <strong>Claude Watson Arts Program</strong>, an elite arts division that produced Canada's most emotionally expressive students and, statistically, the most drama
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 2: STATS -->
+    <section id="s2">
+      <div class="section-label">// EXHIBIT B — OPERATIONAL METRICS</div>
+      <h2 class="section-title">The Numbers Don't Lie.</h2>
+      <p class="section-body">Field operatives compiled the following statistics over years of covert observation. They are unverified, inadmissible in court, and almost certainly accurate.</p>
+      <div class="stats-grid">
+        <div class="stat-box" data-target="2048">
+          <div class="stat-num" data-count="2048">0</div>
+          <div class="stat-label">Students Supervised Daily</div>
+        </div>
+        <div class="stat-box" data-target="47000">
+          <div class="stat-num" data-count="47000">0</div>
+          <div class="stat-label">Hall Passes Reviewed</div>
+        </div>
+        <div class="stat-box" data-target="100">
+          <div class="stat-num" data-count="100">0</div>
+          <div class="stat-label">% Carpe Diem Energy</div>
+        </div>
+        <div class="stat-box" data-target="1">
+          <div class="stat-num" data-count="1">0</div>
+          <div class="stat-label">Carp Mascot. One. Just One.</div>
+        </div>
+        <div class="stat-box" data-target="0">
+          <div class="stat-num" data-count="0">0</div>
+          <div class="stat-label">Students Who Successfully Skipped (Confirmed)</div>
+        </div>
+        <div class="stat-box" data-target="9">
+          <div class="stat-num" data-count="9">0</div>
+          <div class="stat-label">Drama Department Meltdowns Per Semester</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 3: TIMELINE -->
+    <section id="s3">
+      <div class="section-label">// EXHIBIT C — CHRONOLOGICAL RECORD</div>
+      <h2 class="section-title">A Timeline of Dominance</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">YEAR ONE — THE ARRIVAL</div>
+          <div class="timeline-text">Tom Kolin assumes the principalship of Earl Haig Secondary School. On his first day, a student attempts to chew gum in the hallway. The student is never seen chewing gum again. Method: <span class="redacted" onclick="this.classList.toggle('revealed-text')">The Look™</span>.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">THE MIDDLE YEARS — THE CARPE DIEM DOCTRINE</div>
+          <div class="timeline-text">Kolin governs with an iron fist wearing a velvet graduation glove. He implements a strict <strong>Carpe Diem</strong> policy, mandating that every student seize the day — whether they want to or not. The motto becomes a warning, not an inspiration.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">THE ARTS PROGRAM — CLAUDE WATSON</div>
+          <div class="timeline-text">Under Kolin's watch, the Claude Watson Arts Program reaches peak intensity. Approximately <span class="redacted" onclick="this.classList.toggle('revealed-text')">400 students per year</span> are accepted into the program. The hallways are filled with interpretive dance, viola practice, and the kind of teenage confidence that can only be forged in a crucible of formal adjudication.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">THE CARP INCIDENT</div>
+          <div class="timeline-text">The mascot of Earl Haig Secondary School is, officially, a <strong>Carp</strong>. Under Kolin's supervision, this is never questioned. It is embraced. Analysts believe this is proof of his power — he made an entire school proud to be Carps.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">THE DEPARTURE — STATUS: CLASSIFIED</div>
+          <div class="timeline-text">Kolin eventually departs Earl Haig. His current coordinates are unknown to most civilians. The Department of Canadian Education has sealed all relevant documents until <span class="redacted" onclick="this.classList.toggle('revealed-text')">2087</span>. The hallways have never quite been the same.</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 4: THREAT ASSESSMENT -->
+    <section id="s4">
+      <div class="section-label">// EXHIBIT D — THREAT ASSESSMENT MATRIX</div>
+      <h2 class="section-title">Is Tom Kolin Dangerous?</h2>
+      <p class="section-body" style="margin-bottom: 2rem;">Analysts have assessed Subject Kolin across multiple threat vectors. Results have been classified but are reproduced here in the public interest.</p>
+
+      <div class="threat-meter">
+        <div class="threat-label">THREAT VECTOR ANALYSIS — KOLIN, T.</div>
+
+        <div class="threat-row">
+          <div>
+            <div class="threat-name">The Stare (down the hallway)</div>
+            <div class="threat-bar-track"><div class="threat-bar-fill" data-width="97"></div></div>
+          </div>
+          <div class="threat-score">97%</div>
+        </div>
+
+        <div class="threat-row">
+          <div>
+            <div class="threat-name">Hall Pass Denial (psychological impact)</div>
+            <div class="threat-bar-track"><div class="threat-bar-fill" data-width="88"></div></div>
+          </div>
+          <div class="threat-score">88%</div>
+        </div>
+
+        <div class="threat-row">
+          <div>
+            <div class="threat-name">Knowledge of Every Student By Name</div>
+            <div class="threat-bar-track"><div class="threat-bar-fill" data-width="100"></div></div>
+          </div>
+          <div class="threat-score">MAXIMUM</div>
+        </div>
+
+        <div class="threat-row">
+          <div>
+            <div class="threat-name">Appearing Silently at the Exact Moment You're Misbehaving</div>
+            <div class="threat-bar-track"><div class="threat-bar-fill" data-width="94"></div></div>
+          </div>
+          <div class="threat-score">94%</div>
+        </div>
+
+        <div class="threat-row">
+          <div>
+            <div class="threat-name">Caring About You In A Way That Is Also Terrifying</div>
+            <div class="threat-bar-track"><div class="threat-bar-fill" data-width="100"></div></div>
+          </div>
+          <div class="threat-score">MAXIMUM</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 5: HALLPASS GENERATOR -->
+    <section id="s5">
+      <div class="section-label">// EXHIBIT E — INTERACTIVE FIELD TOOL</div>
+      <h2 class="section-title">Official Kolin Hall Pass Generator</h2>
+      <p class="section-body">We have obtained access to the original Earl Haig Hall Pass authorization system. In the spirit of transparency, we are making it available to the public. Note: Kolin has <strong>not</strong> approved this. He will find out.</p>
+
+      <div class="hallpass-wrapper">
+        <p style="font-size:0.8rem;letter-spacing:0.2em;color:#555;margin-bottom:1.5rem;">ENTER YOUR NAME TO REQUEST AUTHORIZATION</p>
+        <input type="text" class="hallpass-input" id="hp-name" placeholder="YOUR NAME" maxlength="30" />
+        <br/>
+        <button class="hallpass-btn" onclick="generateHallPass()">REQUEST HALL PASS</button>
+        <div class="hallpass-output" id="hp-output">
+          <div class="hp-title">EARL HAIG SECONDARY SCHOOL<br/><small style="font-size:0.65rem;letter-spacing:0.2em;">OFFICIAL HALL PASS</small></div>
+          <div class="hp-row"><span>BEARER:</span><span id="hp-bearer"></span></div>
+          <div class="hp-row"><span>DESTINATION:</span><span id="hp-dest"></span></div>
+          <div class="hp-row"><span>REASON:</span><span id="hp-reason"></span></div>
+          <div class="hp-row"><span>TIME LIMIT:</span><span id="hp-time"></span></div>
+          <div class="hp-row"><span>AUTHORIZED BY:</span><span>T. Kolin, Principal</span></div>
+          <div class="hp-sig">This pass does not exempt the bearer from The Look™ should they be found in an unauthorized area. Void if used for anything fun.</div>
+          <div class="hp-stamp" id="hp-status">APPROVED</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 6: WANTED POSTER -->
+    <div class="wanted-wrapper">
+      <img class="wanted-img" src="wanted.jpg" alt="HAVE YOU SEEN THIS PRINCIPAL" />
+    </div>
+
+    <hr class="divider" />
+
+    <!-- SECTION 7: TESTIMONIALS -->
+    <section id="s7">
+      <div class="section-label">// EXHIBIT F — WITNESS TESTIMONIES</div>
+      <h2 class="section-title">What They're Saying<br/>(Under Oath)</h2>
+      <p class="section-body">The Department has collected sworn testimonies from former students of Earl Haig Secondary School. All identities have been <span class="redacted" onclick="this.classList.toggle('revealed-text')">protected for their own safety</span>.</p>
+      <div class="testimony-grid">
+        <div class="testimony-card">
+          <p class="testimony-text">I was walking in the hallway during class. I didn't have a hall pass. I turned the corner. He was just... there. Standing. Waiting. How did he know? He always knew.</p>
+          <div class="testimony-name">— FORMER STUDENT, CLASS OF <span>REDACTED</span></div>
+        </div>
+        <div class="testimony-card">
+          <p class="testimony-text">I was in the Claude Watson program. Mr. Kolin came to our show. He clapped. It was the most meaningful applause I have ever received and I've been to Carnegie Hall since.</p>
+          <div class="testimony-name">— FORMER STUDENT, ARTS PROGRAM, CLASS OF <span>REDACTED</span></div>
+        </div>
+        <div class="testimony-card">
+          <p class="testimony-text">He once told me to tuck in my shirt in 2009. I tuck in my shirt every day now. I am 34 years old. I do not know why I am still doing this.</p>
+          <div class="testimony-name">— FORMER STUDENT, CLASS OF <span>REDACTED</span></div>
+        </div>
+        <div class="testimony-card">
+          <p class="testimony-text">Our mascot was a Carp. A freshwater bottom-feeding fish. He made us proud of it. I don't know what he did to us. But whatever it was, it worked.</p>
+          <div class="testimony-name">— FORMER STUDENT, CLASS OF <span>REDACTED</span></div>
+        </div>
+        <div class="testimony-card">
+          <p class="testimony-text">I once saw him eat lunch. It felt wrong, like seeing a monument do something human. I have never fully recovered.</p>
+          <div class="testimony-name">— STAFF MEMBER, IDENTITY <span>REDACTED</span></div>
+        </div>
+        <div class="testimony-card">
+          <p class="testimony-text">He remembered my name at graduation. Four years. 2,000 students. He knew my name. I still don't know how he did that. Classified.</p>
+          <div class="testimony-name">— FORMER STUDENT, CLASS OF <span>REDACTED</span></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SECTION 8: QUIZ -->
+    <section id="s8">
+      <div class="section-label">// EXHIBIT G — SECURITY SCREENING</div>
+      <h2 class="section-title">Are You Qualified to Read This File?</h2>
+      <p class="section-body" style="margin-bottom:2rem;">Before proceeding, all readers must pass an Earl Haig knowledge assessment. Please answer honestly. Mr. Kolin is watching.</p>
+
+      <div class="quiz-wrapper">
+        <div class="quiz-q" id="quiz-q">What is the official mascot of Earl Haig Secondary School?</div>
+        <div class="quiz-options" id="quiz-opts">
+          <button class="quiz-option" onclick="checkAnswer(this, false)">A. The Hawk</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true)">B. The Carp</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">C. The Falcon</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">D. The Principal</button>
+        </div>
+        <div class="quiz-result" id="quiz-result"></div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- CARPE DIEM SECTION -->
+    <div class="carpe-section" id="carpe">
+      <div class="carpe-latin">CARPE<br/>DIEM</div>
+      <div class="carpe-translation">— Earl Haig Secondary School Motto — &nbsp;·&nbsp; Established 1929 &nbsp;·&nbsp; Enforced by Kolin</div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- CONCLUSION -->
+    <section id="s9">
+      <div class="section-label">// CONCLUSION — FIELD ASSESSMENT</div>
+      <h2 class="section-title">The Verdict</h2>
+      <div class="section-body">
+        <p>After years of careful analysis, the Department of Canadian Education has reached an official conclusion regarding Subject Kolin:</p><br/>
+        <div class="file-card" data-exhibit="ALPHA">
+          <p>Tom Kolin is <strong>one of the good ones</strong>. A principal who actually knew his students, ran a school of 2,000 with genuine discipline and genuine care, and somehow made a Carp seem like something worth being proud of. That's not a job. That's a superpower.</p><br/>
+          <p>Earl Haig Secondary School was — and is — one of the finest schools in Toronto. That doesn't happen by accident. It happens because someone shows up every day, knows every student's name, and holds the whole thing together with the quiet authority of someone who gives an actual damn.</p><br/>
+          <p><strong>Classification: Legend.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL STAMP -->
+    <div class="centered-stamp">
+      <div class="big-stamp">LEGEND<br/>CONFIRMED</div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-seal">★ &nbsp; DEPARTMENT OF CANADIAN EDUCATION &nbsp; ★</div>
+      <div class="footer-fine">
+        This document is entirely fictional and created in admiration. No hall passes were harmed in the making of this file. Tom Kolin is a genuine legend of Toronto education and this site exists purely to say so in the most unnecessarily dramatic way possible. Carpe Diem.
+        <br/><br/>
+        FILE DCE-KOLIN-0001 &nbsp;·&nbsp; DECLASSIFIED EFFECTIVE IMMEDIATELY &nbsp;·&nbsp; SHARE WITH EXTREME CONFIDENCE
+      </div>
+    </footer>
+
+    <!-- CARP COUNTER -->
+    <div id="carp-counter">CARPS SPOTTED: <span id="carp-num">0</span></div>
+
+    <!-- EASTER EGG POPUP -->
+    <div id="easter-egg">
+      <button class="egg-close" onclick="document.getElementById('easter-egg').classList.remove('show')">✕</button>
+      <div style="font-family:'Special Elite',serif;font-size:1.1rem;color:var(--gold);margin-bottom:1rem;">EYES ONLY</div>
+      <p style="font-size:0.85rem;color:#888;line-height:1.7;">The Konami Code has been detected.<br/>You clearly have too much time on your hands.<br/>Mr. Kolin would like a word.<br/>Please report to the principal's office.<br/><br/><span style="color:var(--red);">Do not stop at your locker.</span></p>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <script>
+    // ─── ENTRY SCREEN ───
+    function enterSite() {
+      const entry = document.getElementById('entry-screen');
+      entry.classList.add('fade-out');
+      setTimeout(() => {
+        entry.style.display = 'none';
+        const main = document.getElementById('main-content');
+        main.classList.add('visible');
+        initObserver();
+        initCounters();
+        initThreats();
+      }, 1000);
+    }
+
+    // ─── SCROLL REVEAL ───
+    function initObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('revealed');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('section, .carpe-section').forEach(el => {
+        if (!el.classList.contains('hero')) observer.observe(el);
+      });
+    }
+
+    // ─── STAT COUNTERS ───
+    function animateCount(el, target, duration) {
+      let start = 0;
+      const step = Math.ceil(target / (duration / 16));
+      const timer = setInterval(() => {
+        start = Math.min(start + step, target);
+        el.textContent = start.toLocaleString();
+        if (start >= target) clearInterval(timer);
+      }, 16);
+    }
+
+    function initCounters() {
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const boxes = e.target.querySelectorAll('.stat-box');
+            boxes.forEach((box, i) => {
+              const el = box.querySelector('[data-count]');
+              const target = parseInt(el.getAttribute('data-count'));
+              setTimeout(() => {
+                animateCount(el, target, 1500);
+                box.classList.add('animated');
+              }, i * 150);
+            });
+            countObserver.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const statsSection = document.getElementById('s2');
+      if (statsSection) countObserver.observe(statsSection);
+    }
+
+    // ─── THREAT BARS ───
+    function initThreats() {
+      const threatObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.querySelectorAll('.threat-bar-fill').forEach(bar => {
+              const w = bar.getAttribute('data-width');
+              setTimeout(() => { bar.style.width = w + '%'; }, 200);
+            });
+            threatObserver.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const t = document.getElementById('s4');
+      if (t) threatObserver.observe(t);
+    }
+
+    // ─── HALL PASS GENERATOR ───
+    const destinations = ['Washroom (North)', 'Library (Level 2)', 'Main Office', 'Guidance Counsellor', 'Vending Machine (unapproved)', 'The Hallway (reason unspecified)', 'Arts Wing', 'Gym Changeroom', '"Just getting water"'];
+    const reasons = ['"I have to go"', '"It\'s urgent"', '"My teacher sent me"', '"Appointment"', 'Unspecified (suspicious)', '"Bathroom" (3rd time today)', '"Rehearsal"', '"I forgot my lunch"'];
+    const times = ['5 minutes', '3 minutes', '2 minutes', '7 minutes (conditional)', '1 minute (you should already be back)', '10 minutes maximum'];
+
+    function generateHallPass() {
+      const name = document.getElementById('hp-name').value.trim() || 'ANONYMOUS STUDENT';
+      const dest = destinations[Math.floor(Math.random() * destinations.length)];
+      const reason = reasons[Math.floor(Math.random() * reasons.length)];
+      const time = times[Math.floor(Math.random() * times.length)];
+      const rand = Math.random();
+
+      document.getElementById('hp-bearer').textContent = name.toUpperCase();
+      document.getElementById('hp-dest').textContent = dest;
+      document.getElementById('hp-reason').textContent = reason;
+      document.getElementById('hp-time').textContent = time;
+
+      const stamp = document.getElementById('hp-status');
+      const output = document.getElementById('hp-output');
+
+      if (rand < 0.3) {
+        stamp.textContent = 'DENIED';
+        stamp.style.color = 'var(--red)';
+        stamp.style.borderColor = 'var(--red)';
+      } else if (rand < 0.5) {
+        stamp.textContent = 'SUSPICIOUS';
+        stamp.style.color = '#c9a84c';
+        stamp.style.borderColor = '#c9a84c';
+      } else {
+        stamp.textContent = 'APPROVED';
+        stamp.style.color = 'var(--stamp-red)';
+        stamp.style.borderColor = 'var(--stamp-red)';
+      }
+
+      output.classList.add('show');
+
+      // increment carp counter
+      const num = document.getElementById('carp-num');
+      const current = parseInt(num.textContent) + 1;
+      num.textContent = current;
+      document.getElementById('carp-counter').classList.add('active');
+      if (current >= 5) {
+        setTimeout(() => {
+          document.getElementById('easter-egg').classList.add('show');
+        }, 500);
+      }
+    }
+
+    // ─── QUIZ ───
+    let quizDone = false;
+    function checkAnswer(btn, correct) {
+      if (quizDone) return;
+      quizDone = true;
+      const opts = document.querySelectorAll('.quiz-option');
+      opts.forEach(o => o.disabled = true);
+
+      const result = document.getElementById('quiz-result');
+
+      if (correct) {
+        btn.classList.add('correct');
+        result.textContent = 'CORRECT. The Carp. You pass. Mr. Kolin approves. Barely.';
+        result.style.color = '#3a3';
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.quiz-option').forEach(o => {
+          if (o.textContent.includes('Carp')) o.classList.add('correct');
+        });
+        result.textContent = 'INCORRECT. The answer is the Carp. Please report to the principal\'s office immediately. Do not pass Go.';
+        result.style.color = 'var(--red)';
+      }
+
+      result.classList.add('show');
+    }
+
+    // ─── KONAMI CODE EASTER EGG ───
+    const konami = [38,38,40,40,37,39,37,39,66,65];
+    let konamiPos = 0;
+    document.addEventListener('keydown', e => {
+      if (e.keyCode === konami[konamiPos]) {
+        konamiPos++;
+        if (konamiPos === konami.length) {
+          document.getElementById('easter-egg').classList.add('show');
+          konamiPos = 0;
+        }
+      } else {
+        konamiPos = 0;
+      }
+    });
+
+    // ─── CONSOLE EASTER EGG ───
+    console.log('%c DEPT. OF CANADIAN EDUCATION ', 'background:#cc1111;color:white;font-size:16px;font-family:monospace;padding:8px 20px;');
+    console.log('%c FILE: DCE-KOLIN-0001 ', 'background:#0a0a0a;color:#c9a84c;font-size:12px;font-family:monospace;padding:4px 20px;');
+    console.log('%c You have accessed a classified file. Mr. Kolin has been notified. ', 'color:#555;font-size:11px;font-family:monospace;');
+    console.log('%c Carpe Diem. ', 'color:#c9a84c;font-size:14px;font-family:monospace;font-style:italic;');
+  </script>
+
+</body>
+</html>
